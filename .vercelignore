@@ -1,0 +1,10 @@
+# Never upload secrets or local build output to Vercel.
+.env
+.env*.local
+node_modules
+.next
+.claude
+# Source copies of the resume/photo (the served copies live in /public)
+Ritesh_Shevare_-_Resume.pdf
+signature_photo.jpg
+AGENTS.md

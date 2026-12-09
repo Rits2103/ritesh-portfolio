@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* ── Design tokens ────────────────────────────────────────────────────────────
+   "Signal" theme: ink background, one bright lime accent.
+   Dark is the default; [data-theme="light"] on <html> switches to paper.
+   --accent is for fills (buttons, dots); --accent-ink is for accent TEXT and
+   is darker in light mode so it passes WCAG AA on paper.
+   ───────────────────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+  --bg: #0a0b0d;
+  --surface: #121418;
+  --surface-2: #181b21;
+  --line: #23262d;
+  --fg: #ecedee;
+  --muted: #9ba1ab;
+  --accent: #c6f432;
+  --accent-ink: #c6f432;
+  --on-accent: #0a0b0d;
+  --glow: rgb(198 244 50 / 0.16);
+  --grid: rgb(255 255 255 / 0.035);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --surface-2: #efeee8;
+  --line: #e2e0d8;
+  --fg: #111214;
+  --muted: #555a63;
+  --accent: #c6f432;
+  --accent-ink: #3f6212;
+  --on-accent: #0a0b0d;
+  --glow: rgb(132 170 20 / 0.14);
+  --grid: rgb(0 0 0 / 0.045);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  /* Visible, consistent focus ring everywhere */
+  :focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+    backdrop-filter: blur(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Utilities ─────────────────────────────────────────────────────────────── */
+@utility container-page {
+  width: 100%;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Faint engineering-paper grid used behind the hero */
+@utility bg-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+/* Blinking caret for the terminal-style labels */
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+@utility caret {
+  animation: caret 1.1s steps(1) infinite;
+}
