@@ -8,6 +8,7 @@ import Reveal from "@/components/ui/Reveal";
 import { ArrowUpRightIcon, GitHubIcon } from "@/components/ui/Icons";
 import { btn, chip, monoLabel } from "@/components/ui/styles";
 import PipelineDiagram from "./PipelineDiagram";
+import Spotlight from "@/components/ui/bits/Spotlight";
 
 function Block({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
   return (
@@ -26,6 +27,7 @@ export default function FlagshipCaseStudy() {
   return (
     <article aria-labelledby="flagship-title" className="relative overflow-hidden rounded-3xl border border-line bg-surface p-6 md:p-10">
       <div aria-hidden className="pointer-events-none absolute -right-32 -top-32 size-80 rounded-full bg-[radial-gradient(closest-side,var(--glow),transparent)]" />
+      <Spotlight size={600} />
 
       <header className="relative">
         <p className={monoLabel}>flagship · case study</p>

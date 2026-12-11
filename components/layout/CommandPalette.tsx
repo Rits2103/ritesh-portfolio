@@ -11,6 +11,7 @@ import { onOpenOverlay, openOverlay } from "@/lib/events";
 import { hasUrl } from "@/components/ui/SmartLink";
 import Modal from "@/components/ui/Modal";
 import { toggleTheme } from "./ThemeToggle";
+import { toggleGameMode } from "@/lib/gameMode";
 import { SearchIcon } from "@/components/ui/Icons";
 
 type Command = { id: string; label: string; group: string; run: () => void };
@@ -32,6 +33,7 @@ function buildCommands(): Command[] {
     { id: "recruiter", label: "Open Recruiter Mode (30-second summary)", group: "Actions", run: () => openOverlay("recruiter") },
     { id: "chat", label: "Ask my AI a question", group: "Actions", run: () => openOverlay("chat") },
     { id: "theme", label: "Toggle light / dark theme", group: "Actions", run: toggleTheme },
+    { id: "game", label: "Toggle Game Mode 🎮", group: "Actions", run: toggleGameMode },
     {
       id: "copy-email",
       label: `Copy email (${links.email})`,

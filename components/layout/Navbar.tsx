@@ -9,6 +9,7 @@ import { profile } from "@/data/profile";
 import { sections } from "@/lib/site";
 import { openOverlay } from "@/lib/events";
 import ThemeToggle from "./ThemeToggle";
+import GameToggle from "@/components/game/GameToggle";
 import { BoltIcon, CloseIcon, MenuIcon, SearchIcon } from "@/components/ui/Icons";
 import { iconBtn } from "@/components/ui/styles";
 
@@ -57,6 +58,7 @@ export default function Navbar() {
           <kbd className="font-mono">Ctrl K</kbd>
         </button>
 
+        <GameToggle />
         <ThemeToggle />
 
         <button

@@ -50,6 +50,7 @@
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-pixel: var(--font-press-start), ui-monospace, monospace;
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -127,4 +128,78 @@
 }
 @utility caret {
   animation: caret 1.1s steps(1) infinite;
+}
+
+/* React Bits "ShinyText": a soft highlight sweeping across accent text */
+@keyframes shine {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+@utility shiny-text {
+  background: linear-gradient(110deg, var(--accent-ink) 40%, var(--fg) 50%, var(--accent-ink) 60%) 0 0 / 200% 100% no-repeat;
+  background-color: var(--accent-ink);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 4s linear infinite;
+}
+
+/* ── Game Mode ─────────────────────────────────────────────────────────────── */
+/* Chunky pixel border used by the HUD and achievement toasts */
+@utility pixel-box {
+  border: 2px solid var(--accent);
+  box-shadow:
+    4px 4px 0 0 var(--accent),
+    0 0 24px 2px var(--glow);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@utility blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.25);
+  }
+}
+@utility hp {
+  display: inline-block;
+  animation: heartbeat 1.4s ease-in-out infinite;
+}
+
+/* Small mono labels turn into pixel text */
+html[data-game="on"] .font-mono {
+  font-family: var(--font-press-start), ui-monospace, monospace;
+  font-size: 0.6rem;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+}
+
+html[data-game="on"] body {
+  cursor: crosshair;
+}
+
+/* CRT scanlines + soft vignette over the whole page */
+html[data-game="on"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 60%, rgb(0 0 0 / 0.35) 100%);
 }

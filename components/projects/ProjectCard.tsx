@@ -3,11 +3,13 @@ import type { Project } from "@/data/types";
 import SmartLink from "@/components/ui/SmartLink";
 import { ArrowUpRightIcon, GitHubIcon } from "@/components/ui/Icons";
 import { chip, monoLabel } from "@/components/ui/styles";
+import Spotlight from "@/components/ui/bits/Spotlight";
 
 export default function ProjectCard({ project }: { project: Project }) {
   const slug = project.name.toLowerCase().replace(/\W+/g, "-");
   return (
-    <article aria-labelledby={`${slug}-title`} className="flex flex-col rounded-3xl border border-line bg-surface p-6 md:p-8">
+    <article aria-labelledby={`${slug}-title`} className="relative flex flex-col overflow-hidden rounded-3xl border border-line bg-surface p-6 transition-colors duration-300 hover:border-accent-ink/40 md:p-8">
+      <Spotlight />
       <p className={monoLabel}>{"// project"}</p>
       <h3 id={`${slug}-title`} className="mt-2 font-display text-2xl font-semibold">
         {project.name}

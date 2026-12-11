@@ -134,3 +134,20 @@ export const BowlIcon = (p: IconProps) => (
     <path d="M3 11h18a9 9 0 0 1-18 0ZM8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5" />
   </svg>
 );
+
+export const FlashlightIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M18 6 6 18" />
+    <path d="m14 2 8 8-4 4-8-8z" />
+    <path d="m10 6-6 6 2 2 6-6" />
+    <path d="M3 21l3-3" />
+  </svg>
+);
+
+export const GamepadIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M6 11h4M8 9v4" />
+    <path d="M15 12h.01M18 10h.01" />
+    <path d="M17.3 5H6.7a4 4 0 0 0-3.95 3.4L2 13.6A3 3 0 0 0 7.1 16l1.4-1.5h7l1.4 1.5a3 3 0 0 0 5.1-2.4l-.75-5.2A4 4 0 0 0 17.3 5z" />
+  </svg>
+);
